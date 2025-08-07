@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Animais em Extinção</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/cadastro.css">
+ 
+</head>
+<body>
+
+  <h1>Cadastro de Animais em Extinção por Bioma</h1>
+
+  <form id="formAnimal">
+    <label for="nomeAnimal">Nome do Animal:</label>
+    <input type="text" id="nomeAnimal" required>
+
+    <label for="bioma">Bioma:</label>
+    <select id="bioma" required>
+      <option value="">Selecione</option>
+      <option value="Amazônia">Amazônia</option>
+      <option value="Caatinga">Caatinga</option>
+      <option value="Costeiro-Marinho">Costeiro-Marinho</option>
+      <option value="Cerrado">Cerrado</option>
+      <option value="Pantanal">Pantanal</option>
+      <option value="Pampa">Pampa</option>
+      <option value="Mata Atlântica">Mata Atlântica</option>
+    </select>
+
+    <button type="submit">Cadastrar</button>
+    <button type="button" onclick="voltar()">Voltar</button>
+  </form>
+
+  <canvas id="graficoBarra"></canvas>
+  <canvas id="graficoPizza"></canvas>
+
+  <!-- Tabela com os animais organizados por bioma -->
+  <table>
+    <thead>
+      <tr>
+        <th>Amazônia</th>
+        <th>Caatinga</th>
+        <th>Cerrado</th>
+        <th>Costeiro-Marinho</th>
+        <th>Pantanal</th>
+        <th>Pampa</th>
+        <th>Mata Atlântica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td id="colunaAmazonia"></td>
+        <td id="colunaCaatinga"></td>
+        <td id="colunaCerrado"></td>
+        <td id="colunaCosteiroMarinho"></td>
+        <td id="colunaPantanal"></td>
+        <td id="colunaPampa"></td>
+        <td id="colunaMataAtlantica"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    //1. Crie aqui a variável que define os dados iniciais dos biomas
+
+
+    //2. Crie aqui a variável que define os animais por bioma
+  
+
+    const form = document.getElementById('formAnimal');
+    const nomeInput = document.getElementById('nomeAnimal');
+    const biomaSelect = document.getElementById('bioma');
+
+    const ctxBarra = document.getElementById('graficoBarra').getContext('2d');
+    const ctxPizza = document.getElementById('graficoPizza').getContext('2d');
+
+    //3. Crie aqui a variável que define a colunaAmazonia
+    
+    
+    let colunaCerrado = document.getElementById('colunaCerrado');
+    let colunaMataAtlantica = document.getElementById('colunaMataAtlantica');
+    let colunaCaatinga = document.getElementById('colunaCaatinga');
+    let colunaCosteiroMarinho = document.getElementById('colunaCosteiroMarinho');
+    let colunaPantanal = document.getElementById('colunaPantanal');
+    let colunaPampa = document.getElementById('colunaPampa');
+
+    let graficoBarra, graficoPizza;
+
+    function atualizarGraficos() {
+      const labels = Object.keys(dadosBiomas);
+      const valores = Object.values(dadosBiomas);
+
+      if (graficoBarra) graficoBarra.destroy();
+      if (graficoPizza) graficoPizza.destroy();
+
+      graficoBarra = new Chart(ctxBarra, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Animais por Bioma',
+            data: valores,
+            backgroundColor: ['#228B22', '#DAA520', '#8B0000', '#1E90FF', '#20B2AA', '#FF8C00', '#FF69B4']
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+
+      graficoPizza = new Chart(ctxPizza, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Distribuição por Bioma',
+            data: valores,
+            backgroundColor: ['#228B22', '#DAA520', '#8B0000', '#1E90FF', '#20B2AA', '#FF8C00', '#FF69B4']
+          }]
+        },
+        options: {
+          responsive: true
+        }
+      });
+    }
+
+    function atualizarTabela() {
+      // Atualiza o conteúdo de cada coluna com os nomes dos animais
+      colunaAmazonia.innerHTML = animaisPorBioma["Amazônia"].map(nome => `<div>${nome}</div>`).join('');
+      colunaCerrado.innerHTML = animaisPorBioma["Cerrado"].map(nome => `<div>${nome}</div>`).join('');
+      colunaMataAtlantica.innerHTML = animaisPorBioma["Mata Atlântica"].map(nome => `<div>${nome}</div>`).join('');
+      colunaCaatinga.innerHTML = animaisPorBioma["Caatinga"].map(nome => `<div>${nome}</div>`).join('');
+      colunaCosteiroMarinho.innerHTML = animaisPorBioma["Costeiro-Marinho"].map(nome => `<div>${nome}</div>`).join('');
+      colunaPantanal.innerHTML = animaisPorBioma["Pantanal"].map(nome => `<div>${nome}</div>`).join('');
+      colunaPampa.innerHTML = animaisPorBioma["Pampa"].map(nome => `<div>${nome}</div>`).join('');
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      //4. Crie aqui as variáveis para receber o nome do animal e o bioma selecionado
+  
+
+      if (nomeAnimal && bioma) {
+        //5. Crie aqui a lógica para atualizar os dados dos biomas
+        
+        animaisPorBioma[bioma].push(nomeAnimal);
+
+        nomeInput.value = '';
+        biomaSelect.value = '';
+
+        atualizarGraficos();
+        atualizarTabela();
+      }
+    });
+
+    atualizarGraficos();
+    atualizarTabela();
+  </script>
+
+</body>
+</html>
